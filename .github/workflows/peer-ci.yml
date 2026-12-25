@@ -1,0 +1,46 @@
+name: Deskflow Peer CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: peer-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-x11-peer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            cmake ninja-build g++ pkg-config python3 \
+            qt6-base-dev qt6-tools-dev libssl-dev \
+            libx11-dev libxtst-dev libxkbfile-dev libxkbcommon-dev \
+            libxkbregistry-dev libxinerama-dev libxrandr-dev \
+            xclip xdotool xserver-xephyr xvfb x11-utils
+      - name: Configure peer-only build
+        run: >-
+          cmake -S . -B build-peer -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DBUILD_PEER_ONLY=ON
+          -DBUILD_TESTS=OFF
+          -DBUILD_INSTALLER=OFF
+          -DBUILD_X11_SUPPORT=ON
+      - name: Build
+        run: cmake --build build-peer --parallel 2
+      - name: Validate frontend and documents
+        run: |
+          node --check src/apps/deskflow-peer-ui/panel.js
+          python3 -c 'import xml.etree.ElementTree as ET; ET.parse("docs/assets/peer-handoff.svg")'
+          git diff --check
+      - name: Run isolated X11 integration
+        run: |
+          python3 scripts/test-peer-x11.py \
+            --binary build-peer/bin/deskflow-peer \
+            --output-directory build-peer-tests

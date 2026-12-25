@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Deskflow Peer · 工作台</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="panel.css">
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <button class="brand" data-page="desk" aria-label="Deskflow Peer 工作台">
+        <img src="mark.svg" width="38" height="38" alt=""><span>Deskflow <b>Peer</b></span>
+      </button>
+      <nav aria-label="主导航">
+        <button data-page="desk" aria-current="page"><i data-icon="screens"></i>工作台</button>
+        <button data-page="clipboard"><i data-icon="clipboard"></i>剪贴板</button>
+        <button data-page="pair"><i data-icon="settings"></i>设备设置</button>
+      </nav>
+      <div class="tools">
+        <span id="preview" hidden>离线预览</span>
+        <button id="theme" class="icon-btn" title="切换深色模式" aria-label="切换深色模式"><i data-icon="moon"></i></button>
+        <button class="icon-btn" data-open="help" title="快速帮助" aria-label="快速帮助"><i data-icon="help"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="alert" id="warning" role="alert" hidden><i data-icon="alert"></i><span></span><button id="retry">重试</button><button id="check-pair" data-page="pair" hidden>检查配对</button></div>
+    <section id="desk" aria-labelledby="desk-title" class="page">
+      <div class="heading">
+        <div class="heading-title"><h1 id="desk-title">我的工作台</h1><span class="badge" id="connection" role="status">正在读取</span></div>
+        <button class="primary" id="power" disabled><i data-icon="play"></i><span>开始共享</span></button>
+      </div>
+      <div id="surface" class="card surface" data-edge="right">
+        <div class="stage-tools">
+          <div class="hint"><i data-icon="move"></i><span id="drag-hint">拖动屏幕调整相对位置</span></div>
+          <div class="position">
+            <span>对端位置</span>
+            <div class="directions" role="group" aria-label="对端屏幕位置">
+              <button data-edge="left" aria-label="对端在左侧" title="左侧"><i data-icon="arrow"></i></button>
+              <button data-edge="top" aria-label="对端在上方" title="上方"><i data-icon="arrow"></i></button>
+              <button data-edge="bottom" aria-label="对端在下方" title="下方"><i data-icon="arrow"></i></button>
+              <button data-edge="right" aria-label="对端在右侧" title="右侧"><i data-icon="arrow"></i></button>
+            </div>
+          </div>
+        </div>
+        <div id="stage" class="stage">
+          <button class="device monitor" id="local" aria-describedby="drag-hint">
+            <span class="hardware">
+              <span class="bezel"><span class="wallpaper"><span class="pointer"><i data-icon="pointer"></i></span></span></span>
+              <span class="stand"></span><span class="foot"></span>
+            </span>
+            <span class="caption"><strong id="local-name">本机</strong><span class="local-tag">本机</span></span>
+            <span id="local-info" class="device-info"></span>
+          </button>
+          <div class="bridge" aria-hidden="true">
+            <span class="track"></span><span class="link-orb"><i data-icon="sync"></i></span>
+            <span id="latency"></span>
+          </div>
+          <button class="device notebook" id="remote" aria-describedby="drag-hint">
+            <span class="hardware">
+              <span class="bezel"><span class="wallpaper"><span class="pointer"><i data-icon="pointer"></i></span></span></span>
+              <span class="hinge"></span><span class="keyboard"></span>
+              <span class="add-screen"><i data-icon="plus"></i>配对另一台电脑</span>
+            </span>
+            <span class="caption"><strong id="remote-name">对端</strong></span>
+            <span id="remote-info" class="device-info"></span>
+          </button>
+          <div id="drop" hidden><span></span></div>
+        </div>
+        <div class="session-bar">
+          <div><i data-icon="shield"></i><span id="protection">双向身份验证</span></div>
+          <div id="session-time" hidden><i data-icon="clock"></i><span id="elapsed"></span></div>
+          <button class="link" id="details" data-page="pair">连接详情<i data-icon="chevron"></i></button>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card feature">
+          <div class="card-heading">
+            <span class="tile"><i data-icon="mouse"></i></span>
+            <div><h2>键鼠共享</h2><p id="input-hint">将光标移过屏幕边缘即可切换</p></div>
+            <button role="switch" aria-label="键鼠共享" data-setting="keyboardEnabled" disabled></button>
+          </div>
+          <div class="feature-foot">
+            <span>紧急收回</span>
+            <div class="keyset" aria-label="Control Alt Shift F12"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>F12</kbd></div>
+            <button class="link" id="reclaim" hidden>立即收回</button>
+          </div>
+        </article>
+        <article class="card feature">
+          <div class="card-heading">
+            <span class="tile mint"><i data-icon="clipboard"></i></span>
+            <div><h2>共享剪贴板</h2><p id="clipboard-hint">在任一端复制，在另一端粘贴</p></div>
+            <button role="switch" aria-label="共享剪贴板" data-setting="clipboardEnabled" disabled></button>
+          </div>
+          <button class="feature-foot formats" data-page="clipboard" aria-label="查看剪贴板活动与设置">
+            <span><i data-icon="type"></i>文字</span><span><i data-icon="image"></i>图片</span>
+            <span id="file-label"><i data-icon="folder"></i>文件</span><i data-icon="chevron"></i>
+          </button>
+        </article>
+      </div>
+    </section>
+    <section id="clipboard" class="page" hidden aria-labelledby="clipboard-title">
+      <div class="heading">
+        <div class="heading-title"><h1 id="clipboard-title">剪贴板</h1><span class="badge" id="sync-state"></span></div>
+        <button class="secondary" data-open="limits"><i data-icon="info"></i>格式与限制</button>
+      </div>
+      <div class="columns">
+        <article class="card settings">
+          <h2>共享选项</h2>
+          <div class="setting-row">
+            <span class="tile mint"><i data-icon="clipboard"></i></span>
+            <div><h3>共享剪贴板</h3><p>双向同步文字和图片</p></div>
+            <button role="switch" aria-label="共享剪贴板" data-setting="clipboardEnabled" disabled></button>
+          </div>
+          <div class="setting-row">
+            <span class="tile amber"><i data-icon="folder"></i></span>
+            <div><h3>允许文件传输</h3><p>每次最多 256 个文件，共 128 MiB</p></div>
+            <button role="switch" aria-label="允许文件传输" data-setting="fileEnabled" disabled></button>
+          </div>
+          <div class="note"><i data-icon="info"></i><span id="sync-note">复制后自动发送，无需先移动鼠标。文件传输完成后，在对端文件管理器按 Ctrl + V 即可粘贴。</span></div>
+        </article>
+        <article class="card settings activity">
+          <div class="row"><h2>最近活动</h2><button class="link" id="clear" disabled><i data-icon="trash"></i>清空</button></div>
+          <div class="empty" id="empty"><i data-icon="layers"></i><h3>还没有同步记录</h3><p>两端连接后，试着复制一段文字</p></div>
+          <ol id="events" aria-live="polite"></ol>
+          <p class="privacy"><i data-icon="lock"></i>只记录本次运行的类型、方向和时间，不展示内容。</p>
+        </article>
+      </div>
+    </section>
+    <section id="pair" class="page" hidden aria-labelledby="pair-title">
+      <div class="heading"><div class="heading-title"><h1 id="pair-title">设备设置</h1></div><button class="secondary" data-open="help"><i data-icon="help"></i>配对指南</button></div>
+      <div class="columns pair-grid">
+        <article class="card settings identity">
+          <div class="identity-head"><span class="tile"><i data-icon="monitor"></i></span><div><h2 id="identity-name">本机设备</h2><p id="identity-os"></p></div></div>
+          <label for="addresses">本机地址</label>
+          <div class="copy-row"><select id="addresses" aria-label="本机地址"></select><button class="icon-btn" data-copy="addresses" title="复制本机地址" aria-label="复制本机地址"><i data-icon="copy"></i></button></div>
+          <label for="fingerprint">本机指纹 <small>SHA-256</small></label><div class="copy-row"><code id="fingerprint">正在读取本机身份…</code><button class="icon-btn" data-copy="fingerprint" title="复制本机指纹" aria-label="复制本机指纹"><i data-icon="copy"></i></button></div>
+          <button class="secondary" id="pair-copy" data-copy="pair-info" disabled><i data-icon="copy"></i>复制配对信息</button>
+          <div class="note"><i data-icon="shield"></i><span>选择与对端在同一网络的地址。通过可信渠道发送配对信息，粘贴到另一台电脑的「对端地址」栏，核对指纹后再连接。</span></div>
+        </article>
+        <form id="pairing" class="card settings" novalidate>
+          <div class="row"><h2 id="form-title">配对另一台电脑</h2><button type="button" id="edit" class="link" hidden><i data-icon="edit"></i>修改</button></div>
+          <fieldset id="fields" disabled>
+            <div class="form-field"><label for="name">本机显示名称</label><input id="name" maxlength="128" autocomplete="off" required placeholder="给这台电脑取个名字"></div>
+            <div class="form-field"><label for="address">对端地址 <small>默认端口 24801</small></label>
+            <input id="address" dir="ltr" autocomplete="off" maxlength="380" spellcheck="false" placeholder="粘贴配对信息，或输入 IP 地址" required></div>
+            <div class="form-field"><label for="pin">对端指纹 <small>SHA-256</small></label>
+            <textarea id="pin" dir="ltr" rows="3" maxlength="110" spellcheck="false" autocomplete="off" placeholder="粘贴另一台电脑的完整指纹" required></textarea></div>
+            <div class="form-field"><label for="edge">对端在本机的哪一侧？</label>
+            <select id="edge"><option value="left">左侧</option><option value="right">右侧</option><option value="top">上方</option><option value="bottom">下方</option></select></div>
+          </fieldset>
+          <p class="subtle" id="edge-tip"></p>
+          <div class="error" role="alert" id="form-error" hidden></div>
+          <div class="form-actions"><button type="button" class="secondary" id="cancel" hidden>取消</button><button type="submit" class="primary" id="connect">确认并连接<i data-icon="arrow"></i></button></div>
+        </form>
+      </div>
+      <div class="management"><p>关闭浏览器标签页后，控制中心仍会在本机运行。</p><button id="exit" class="link" type="button" data-open="exit-dialog">退出控制中心</button></div>
+    </section>
+    <footer><span id="footnote"></span><button class="link" data-open="help"><i data-icon="book"></i>使用指南</button></footer>
+  </main>
+  <dialog id="help" aria-labelledby="help-title">
+    <form method="dialog"><button class="icon-btn" aria-label="关闭"><i data-icon="close"></i></button></form>
+    <span class="tile"><i data-icon="screens"></i></span><h2 id="help-title">第一次连接</h2>
+    <ol class="steps">
+      <li><strong>让两台电脑处于同一网络</strong><p>分别启动 Deskflow Peer 控制中心，关闭其他正在接管键鼠的共享程序。Linux 端需要 X11。</p></li>
+      <li><strong>交换配对信息</strong><p>两端分别进入「设备设置」，复制配对信息并发给对方。粘贴到「对端地址」栏即可填入地址和指纹。确保设备名称不同，核对指纹后分别确认连接。</p></li>
+      <li><strong>按真实位置排好两块屏幕</strong><p>在工作台拖动屏幕，或选中屏幕后按方向键。两端分别设置相反方向，例如这边选右，对面选左。</p></li>
+    </ol>
+    <div class="note"><i data-icon="keyboard"></i>需要收回键鼠时，在发送端按 Ctrl + Alt + Shift + F12。</div>
+    <button class="primary" data-page="pair">前往设备设置<i data-icon="arrow"></i></button>
+  </dialog>
+  <dialog id="limits" aria-labelledby="limits-title">
+    <form method="dialog"><button class="icon-btn" aria-label="关闭"><i data-icon="close"></i></button></form>
+    <span class="tile mint"><i data-icon="clipboard"></i></span><h2 id="limits-title">可共享的内容</h2>
+    <dl><dt>文字和图片</dt><dd>支持 UTF-8 文字、HTML、PNG 和系统位图。编码后的剪贴板数据需小于 64 MiB。</dd>
+    <dt>本地文件</dt><dd>每次最多 256 个普通文件，总计不超过 128 MiB。暂不支持文件夹、符号链接或同名文件，可先打包再复制。</dd>
+    <dt>粘贴到对端</dt><dd>文件在接收端校验后存入本地缓存。等到活动里显示已收到，再在文件管理器中粘贴。源文件不会被移动。</dd></dl>
+  </dialog>
+  <dialog id="manual-copy" aria-labelledby="manual-title">
+    <form method="dialog"><button class="icon-btn" aria-label="关闭"><i data-icon="close"></i></button></form>
+    <h2 id="manual-title">手动复制</h2>
+    <label for="copy-text">浏览器未允许自动复制，请按 Ctrl + C 复制。</label>
+    <textarea id="copy-text" rows="4" readonly></textarea>
+  </dialog>
+  <dialog id="exit-dialog" aria-labelledby="exit-title">
+    <h2 id="exit-title">退出控制中心？</h2><p>这会停止当前共享并收回本机控制。仅想隐藏面板，直接关闭浏览器标签页即可。</p>
+    <form method="dialog" class="form-actions"><button class="secondary">取消</button><button type="button" class="primary" id="confirm-exit">停止并退出</button></form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

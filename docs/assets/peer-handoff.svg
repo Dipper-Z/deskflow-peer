@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 336" width="960" height="336" role="img" aria-labelledby="title desc">
+  <title id="title">Deskflow Peer · Windows ↔ Linux</title>
+  <desc id="desc">Copy a file on Windows, move the pointer across the edge, then paste it on Linux. The pointer returns to Windows. 在 Windows 复制文件，跨屏后在 Linux 粘贴，光标再移回 Windows。</desc>
+  <defs>
+    <linearGradient id="sky" x2=".9" y2="1">
+      <stop stop-color="#f6f3ff"/><stop offset=".51" stop-color="#f0f3ff"/><stop offset="1" stop-color="#e5f5ff"/>
+    </linearGradient>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#7751e4"/><stop offset=".47" stop-color="#e791ec"/><stop offset=".76" stop-color="#ffd5a7"/>
+    </linearGradient>
+    <linearGradient id="morning" x2="0" y2="1">
+      <stop stop-color="#165bbc"/><stop offset=".45" stop-color="#59bcff"/><stop offset=".81" stop-color="#ddfaff"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#82899e"/><stop offset=".64" stop-color="#dce0eb"/><stop offset=".8" stop-color="#eef0fa"/><stop offset="1" stop-color="#858fa9"/>
+    </linearGradient>
+    <linearGradient id="rail" gradientUnits="userSpaceOnUse" x1="389" x2="594"><stop stop-color="#8855e9"/><stop offset="1" stop-color="#357dea"/></linearGradient>
+    <pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#6976b8" opacity=".22"/></pattern>
+    <filter id="lift" x="-30%" y="-40%" width="160%" height="200%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#253568" flood-opacity=".19"/></filter>
+    <filter id="small" x="-60%" y="-60%" width="220%" height="240%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0d103a" flood-opacity=".3"/></filter>
+    <clipPath id="monitor"><rect x="69" y="43" width="300" height="167" rx="5"/></clipPath>
+    <clipPath id="notebook"><rect x="617" y="68" width="260" height="160" rx="5"/></clipPath>
+    <path id="ridge" d="M0 87 15 93 28 87 37 89 57 76 79 104 101 107 114 97 121 99 143 83 159 100 179 110 195 103 207 105 233 79 240 82 250 73 274 94 300 83V172H0Z"/>
+    <path id="middle" d="M0 97 16 115 28 113 36 118 51 109 65 116 76 110 103 124 123 119 138 110 149 113 166 103 191 119 215 110 229 118 248 113 268 102 287 110 300 101V173H0Z"/>
+    <path id="near" d="M0 122 43 136 72 128 98 134 121 148 152 142 172 147 196 136 224 134 263 106 273 112 300 91V174H0Z"/>
+    <g id="file" filter="url(#small)">
+      <path d="M-12-20H4L16-8V16A4 4 0 0 1 12 20H-12A4 4 0 0 1-16 16V-16A4 4 0 0 1-12-20" fill="#fff"/>
+      <path d="M4-20V-12Q4-8 8-8H16" fill="#cfccff"/>
+      <path d="M-9 1H9M-9 7H4" fill="none" stroke="#7350e4" stroke-linecap="round" stroke-width="3"/>
+    </g>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; font-weight: 600; text-anchor: middle; fill: #242a4a }
+      .key { font-size: 16px; fill: #fff }
+      .scene { fill: url(#sky) }
+      .badge { fill: #fff; stroke: #e0e3f7 }
+      .pointer { transform: translate(224px, 150px) }
+      .transfer { opacity: 0 }
+      @media (prefers-color-scheme: dark) {
+        .scene { fill: #161a32 }
+        text { fill: #eeefff }
+        .badge { fill: #262c4c; stroke: #464b70 }
+        .trail { opacity: .9 }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .pointer { animation: cross 8s ease-in-out infinite }
+        .transfer { animation: send 8s ease-in-out infinite }
+        .pasted { animation: reveal 8s ease-in-out infinite }
+        .copy-key { animation: copy 8s ease infinite }
+        .paste-key { animation: paste 8s ease infinite }
+        .trail { animation: flow 8s linear infinite }
+      }
+      @keyframes cross {
+        0%,15%,100% { transform: translate(224px,150px) }
+        26% { transform: translate(348px,107px) }
+        39% { transform: translate(637px,107px) }
+        48%,72% { transform: translate(755px,159px) }
+        80% { transform: translate(638px,90px) }
+        92% { transform: translate(348px,90px) }
+      }
+      @keyframes send {
+        0%,12% { opacity: 0; transform: translate(188px,103px) scale(.82) }
+        16% { opacity: 1; transform: translate(188px,103px) }
+        31% { opacity: 1; transform: translate(480px,67px) scale(.94) }
+        46%,50% { opacity: 1; transform: translate(721px,121px) }
+        51%,100% { opacity: 0; transform: translate(721px,121px) }
+      }
+      @keyframes reveal { 0%,49%,96%,100% { opacity: 0 } 51%,88% { opacity: 1 } }
+      @keyframes copy { 0%,25%,100% { opacity: .52 } 8%,18% { opacity: 1 } }
+      @keyframes paste { 0%,43%,79%,100% { opacity: .52 } 51%,67% { opacity: 1 } }
+      @keyframes flow { 0%,12% { stroke-dashoffset: 0 } 48%,70% { stroke-dashoffset: -96 } 99%,100% { stroke-dashoffset: 0 } }
+    </style>
+  </defs>
+  <rect width="960" height="336" rx="24" class="scene"/>
+  <rect width="960" height="336" rx="24" fill="url(#dots)"/>
+  <g fill="none" stroke="url(#rail)" stroke-width="3" stroke-linecap="round"><path class="trail" stroke-dasharray="5 7" d="M389 147H594"/></g>
+  <g filter="url(#lift)">
+    <rect x="61" y="35" width="316" height="183" rx="12" fill="#171727" stroke="#393854" stroke-width="2"/>
+    <path d="M200 219H238L242 245H196Z" fill="url(#metal)"/>
+    <rect x="159" y="243" width="120" height="6" rx="3" fill="url(#metal)"/>
+    <rect x="609" y="60" width="276" height="177" rx="10" fill="#101526" stroke="#353b58" stroke-width="2"/>
+    <path d="M587 237H907Q906 248 890 249H604Q588 248 587 237Z" fill="url(#metal)"/>
+    <path d="M713 237H781L777 241H717Z" fill="#8a93ab"/>
+  </g>
+  <g clip-path="url(#monitor)">
+    <g transform="translate(69 43)">
+      <rect width="300" height="167" fill="url(#dusk)"/>
+      <circle cx="209" cy="71" r="27" fill="#ffeff1" opacity=".19"/><circle cx="209" cy="71" r="20" fill="#fff5dd"/>
+      <use xlink:href="#ridge" fill="#a357d6"/><use xlink:href="#middle" fill="#5b35ad"/><use xlink:href="#near" fill="#261861"/>
+    </g>
+  </g>
+  <g clip-path="url(#notebook)">
+    <g transform="translate(877 68) scale(-.9 1)">
+      <rect width="300" height="167" fill="url(#morning)"/>
+      <path d="M0 58Q70 51 115 35T310 32" fill="none" stroke="#abcfff" stroke-width="2" opacity=".45"/>
+      <use xlink:href="#ridge" fill="#55b3f6"/><use xlink:href="#middle" fill="#227dd6"/><use xlink:href="#near" fill="#16469c"/>
+    </g>
+  </g>
+  <g font-size="19"><text x="219" y="291">Windows</text><text x="747" y="291">Linux · X11</text></g>
+  <g transform="translate(480 147)">
+    <circle r="22" class="badge" filter="url(#lift)"/>
+    <path d="M-11-5H11L6-10M11 5H-11L-6 10" fill="none" stroke="#7760ef" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(480 201)">
+    <rect x="-69" y="-15" width="138" height="30" rx="15" class="badge"/>
+    <path d="M-52-2V-5a4 4 0 0 1 8 0v3M-54-2h12v9h-12Z" stroke="#0dba91" stroke-linejoin="round" stroke-width="2" fill="none"/>
+    <text font-size="13" x="10" y="4.5">TLS · SHA-256</text>
+  </g>
+  <g transform="translate(188 103)">
+    <rect x="-30" y="-29" width="60" height="58" rx="10" fill="#5238b9" fill-opacity=".46" stroke="#fff" stroke-opacity=".64"/>
+    <use xlink:href="#file"/>
+  </g>
+  <g class="copy-key" transform="translate(181 180)"><rect width="99" height="31" x="-49.5" y="-16" rx="8" fill="#15173b"/><text y="5" class="key">Ctrl + C</text></g>
+  <g class="paste-key" transform="translate(713 199)"><rect width="99" height="31" x="-49.5" y="-16" rx="8" fill="#101b43"/><text y="5" class="key">Ctrl + V</text></g>
+  <g class="transfer"><use xlink:href="#file"/></g>
+  <g class="pasted">
+    <use x="721" y="121" xlink:href="#file"/>
+    <circle cx="736" cy="137" r="10" fill="#0ea978" stroke="#fff" stroke-width="2"/>
+    <path d="M732 137l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="pointer"><path d="M0 0 24 13 14 16 21 27 15 30 9 19 3 26Z" fill="#15132c" stroke="white" stroke-width="2.4" stroke-linejoin="round" filter="url(#small)"/></g>
+</svg>

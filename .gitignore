@@ -1,0 +1,10 @@
+build/
+build-win/
+build-peer/
+build-peer-tests/
+build-peer-filetests/
+build-peer-win/
+dist-peer/
+*.exe
+*.zip
+*.deb

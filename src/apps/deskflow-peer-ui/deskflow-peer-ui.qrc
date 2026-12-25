@@ -1,0 +1,10 @@
+<RCC>
+  <qresource prefix="/peer-ui">
+    <file>index.html</file>
+    <file>panel.js</file>
+    <file>panel.css</file>
+    <file>mark.svg</file>
+    <file>dawn.svg</file>
+    <file>sunset.svg</file>
+  </qresource>
+</RCC>
